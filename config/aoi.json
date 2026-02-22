@@ -1,0 +1,27 @@
+{
+  "defaults": {
+    "captureThreshold": 0.8,
+    "drawingInfo": {
+      "fill": {
+        "color": "rgba(0, 0, 255, 0.1)",
+        "style": "solid"
+      },
+      "outline": {
+        "color": "rgba(0, 0, 255, 0.8)",
+        "width": 2,
+        "style": "solid"
+      },
+      "transparency": 0
+    }
+  },
+  "areas": [
+    {
+      "id": "sample-aoi",
+      "markets": ["market1"],
+      "name": "Sample AOI",
+      "geoFile": "sample-area.geojson",
+      "triggerLayers": ["sample-layer"],
+      "captureThreshold": 0.5
+    }
+  ]
+}

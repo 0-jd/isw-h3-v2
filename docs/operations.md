@@ -1,0 +1,17 @@
+# Operations & Dry Run
+- Install deps then run `npm run build && npm start` (uses config in `config/`). `npm run dev` runs live-reload; `npm test` runs Vitest including the end-to-end rendering path.
+- Rendering + Discord image publishing are configured in `config/system.json.rendering`. The defaults run in dry-run mode and draw a local grid background if map tiles are unavailable.
+- Required env when using MapTiler or real Discord delivery:
+  - `MAPTILER_API_KEY`: enables the MapTiler provider (`rendering.tileProvider.type=maptiler`).
+  - `TILE_PROVIDER_URL_TEMPLATE`: overrides the generic provider URL (e.g., `https://tile.openstreetmap.org/{z}/{x}/{y}.png`).
+  - `DISCORD_BOT_TOKEN`: bot token for sending embeds directly (no webhooks).
+  - `DISCORD_INFO_CHANNEL_ID`, `DISCORD_IMAGE_CHANNEL_ID`, `DISCORD_ALERT_CHANNEL_ID`: channel IDs for each notification type.
+  - Optional overrides: `LOG_LEVEL`, `H3_RESOLUTION`, `SPATIAL_REFERENCE`, `CONFIG_DIR`.
+- Dry-run behavior:
+  - If no bot token/channel IDs are configured or `rendering.discord.dryRun` is true, embeds are logged only.
+  - Bet execution remains dry-run unless a concrete adapter is injected (see `bet-execution.ts`).
+  - Map tiles fall back to a grid background on any fetch error or when no provider key/template is present.
+- Troubleshooting:
+  - "can't project the same paths" warnings during tests are emitted by the renderer when degenerate rings are encountered; they are safe to ignore in dry runs.
+  - Empty AOI or layer config will skip evaluations; check `config/*.json` IDs match.
+  - If images come out blank, ensure AOI geometries are valid Polygons/MultiPolygons and candidate features include `geometry`/`bbox`.

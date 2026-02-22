@@ -1,0 +1,21 @@
+{
+  "reqDefaults": {
+    "generalize": true,
+    "maxAllowableOffset": 10,
+    "geometryPrecision": 4,
+    "returnZ": false,
+    "returnM": false
+  },
+  "layers": [
+    {
+      "url": "https://example.com/ArcGIS/rest/services/SampleLayer/FeatureServer/0",
+      "id": "sample-layer",
+      "payloads": {
+        "generalize": false
+      }
+    }
+  ],
+  "layersGrp": {
+    "defaultGrp": ["sample-layer"]
+  }
+}

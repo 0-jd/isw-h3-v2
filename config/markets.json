@@ -1,0 +1,16 @@
+{
+  "defaults": {
+    "highestStake": 200,
+    "maxBuyPricePerShare": 0.8
+  },
+  "markets": [
+    {
+      "slug": "sample-market",
+      "id": "market1",
+      "active": true,
+      "outcomes": {
+        "default": { "side": "BUY", "share": "YES" }
+      }
+    }
+  ]
+}

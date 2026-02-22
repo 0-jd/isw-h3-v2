@@ -1,0 +1,21 @@
+{
+  "h3Resolution": 9,
+  "spatialReference": 4326,
+  "logLevel": "info",
+  "configDir": "config",
+  "rendering": {
+    "tileProvider": {
+      "type": "generic",
+      "style": "#f8fafc"
+    },
+    "image": {
+      "width": 1024,
+      "height": 768,
+      "paddingRatio": 0.08
+    },
+    "discord": {
+      "imageChannelWebhook": "",
+      "dryRun": true
+    }
+  }
+}
